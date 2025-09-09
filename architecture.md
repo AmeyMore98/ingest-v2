@@ -44,11 +44,6 @@ repo/
 ├─ infra/
 │  ├─ docker-compose.yml        # local dev: Postgres, Redis, Redpanda (Kafka compat), apps
 │  ├─ k8s/                      # manifests (Deployments, Services, Secrets, HPAs)
-│  └─ sql/
-│     └─ migrations/
-│        ├─ 001_init.sql
-│        ├─ 002_indexes.sql
-│        └─ 003_llm_result_audit.sql
 │
 ├─ tests/
 │  ├─ api/
@@ -83,19 +78,6 @@ repo/
   version BIGINT NOT NULL DEFAULT 0,   -- monotonic; CAS guard
   last_batch_id TEXT NOT NULL,         -- idempotency (dedupe)
   updated_at TIMESTAMPTZ NOT NULL
-  ```
-
-- **`llm_result_audit`** (append-only)
-
-  ```
-  id BIGSERIAL PRIMARY KEY,
-  user_id TEXT NOT NULL,
-  batch_id TEXT NOT NULL,
-  input_events_count INT NOT NULL,
-  llm_latency_ms INT,
-  prompt_tokens INT, completion_tokens INT,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  state_snapshot JSONB                  -- optional, size-capped
   ```
 
 - _(Optional)_ **`raw_event_log`** (if you want a full historical ledger; can be skipped at scale since Kafka retains)
@@ -212,8 +194,6 @@ flowchart LR
     - Else `UPDATE ... SET state=?, version=version+1, last_batch_id=?, updated_at=now() WHERE user_id=?;`
     - Else (not exists) `INSERT ...`.
 
-  - Write minimal audit in `llm_result_audit` (masked if needed).
-
 - **`idempotency.py`**
 
   - `batch_id = sha256(user_id + ':' + end_offset + ':' + prev_version)`
@@ -274,24 +254,6 @@ CREATE TABLE user_state (
   last_batch_id TEXT NOT NULL,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-
-CREATE TABLE llm_result_audit (
-  id BIGSERIAL PRIMARY KEY,
-  user_id TEXT NOT NULL,
-  batch_id TEXT NOT NULL,
-  input_events_count INT NOT NULL,
-  llm_latency_ms INT,
-  prompt_tokens INT,
-  completion_tokens INT,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  state_snapshot JSONB
-);
-```
-
-**`002_indexes.sql`**
-
-```sql
-CREATE INDEX ON llm_result_audit (user_id, created_at DESC);
 ```
 
 ---

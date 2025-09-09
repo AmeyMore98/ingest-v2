@@ -1,10 +1,10 @@
 fastapi
 uvicorn[standard]
 pydantic
-SQLAlchemy[asyncio]
+sqlalchemy[asyncio]
 asyncpg
 aiokafka
 redis
 httpx
 python-json-logger
-pydantic-settings
+alembic

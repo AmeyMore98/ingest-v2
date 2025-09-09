@@ -30,4 +30,5 @@ mypy:
 	.venv/bin/mypy .
 
 migrate:
-	@echo "Migrate command not implemented yet."
+	@echo "Running database migrations..."
+	.venv/bin/alembic upgrade head

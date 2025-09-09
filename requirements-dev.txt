@@ -1,8 +1,8 @@
-ruff
-mypy
+black
 pytest
 pytest-asyncio
+ruff
+mypy
 httpx
 pytest-cov
-pre-commit
-black
+alembic

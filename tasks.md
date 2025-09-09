@@ -16,7 +16,7 @@
 
 ## Phase 0 — Bootstrap & Infrastructure (Local)
 
-### ✅ Task 0.1 — Initialize repository & Python toolchain
+### Task 0.1 — Initialize repository & Python toolchain - COMPLETED
 
 **Start**: Empty repo.
 **Steps**:
@@ -30,7 +30,7 @@
 
 ---
 
-### ✅ Task 0.2 — docker-compose for Postgres, Redis, Redpanda
+### ✅ Task 0.2 — docker-compose for Postgres, Redis, Redpanda - COMPLETED
 
 **Start**: Task 0.1 complete.
 **Steps**:
@@ -43,7 +43,7 @@
 
 ---
 
-### ✅ Task 0.3 — Makefile for common dev commands
+### ✅ Task 0.3 — Makefile for common dev commands - COMPLETED
 
 **Start**: 0.2 done.
 **Steps**:
@@ -54,7 +54,7 @@
 
 ---
 
-### ✅ Task 0.4 — Common config module
+### ✅ Task 0.4 — Common config module - COMPLETED
 
 **Start**: Repo ready.
 **Steps**:
@@ -66,14 +66,12 @@
 
 ---
 
-### Task 0.5 — DB schema migrations
+### Task 0.5 — DB schema migrations - COMPLETED
 
 **Start**: Infra up.
 **Steps**:
 
-- Create `infra/sql/migrations/001_init.sql` with `user_state` and `llm_result_audit` tables.
-- Add `infra/sql/migrations/002_indexes.sql` (audit index on `(user_id, created_at DESC)`).
-- Provide a tiny migration runner (python script) or use `alembic` (optional).
+- Use `alembic` (must) to setup DB schema migrations.
   **Done**: Tables created in local Postgres.
   **Test**: Query `\d user_state` shows expected columns.
 
@@ -308,15 +306,6 @@
 
 ---
 
-### Task 3.8 — Audit write (minimal)
-
-**Start**: 3.6 done.
-**Steps**:
-
-- Insert into `llm_result_audit` with `{user_id, batch_id, input_events_count, llm_latency_ms}`.
-  **Done**: Row exists for each processed batch.
-  **Test**: Integration: assert audit count equals batches processed.
-
 ---
 
 ### Task 3.9 — Error handling & DLQ for failed LLM calls
@@ -374,7 +363,7 @@
 - Bring up infra + fake LLM.
 - Post 5 events for user `u1`, 3 for `u2`.
 - Wait for batches → invoker → DB.
-- Query Postgres: `user_state` rows for both users updated; versions incremented; `llm_result_audit` has 2 rows.
+- Query Postgres: `user_state` rows for both users updated; versions incremented.
   **Done**: E2E green.
   **Test**: Automated `pytest` E2E script with timeouts.
 
