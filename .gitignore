@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Eggs
+.egg
+.egg-info/
+egg-info/
+
+# Build artifacts
+build/
+dist/
+*.egg
+
+# Virtual environment
+.env
+.venv
+venv/
+
+# Pytest
+.pytest_cache/
+
+# Mypy
+.mypy_cache/
+
+# IDEs
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store

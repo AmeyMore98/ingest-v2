@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pydantic
+SQLAlchemy[asyncio]
+asyncpg
+aiokafka
+redis
+httpx
+python-json-logger

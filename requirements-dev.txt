@@ -1,0 +1,8 @@
+ruff
+mypy
+pytest
+pytest-asyncio
+httpx
+pytest-cov
+pre-commit
+black

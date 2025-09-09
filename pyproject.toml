@@ -1,0 +1,22 @@
+[project]
+name = "ingest-v2"
+version = "0.1.0"
+description = "LLM-Assisted Context Ingestion"
+authors = [{ name = "Gemini" }]
+requires-python = ">=3.11"
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "D"]
+ignore = ["D203", "D212"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
