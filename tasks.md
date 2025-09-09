@@ -43,7 +43,7 @@
 
 ---
 
-### Task 0.3 — Makefile for common dev commands
+### ✅ Task 0.3 — Makefile for common dev commands
 
 **Start**: 0.2 done.
 **Steps**:
@@ -54,7 +54,7 @@
 
 ---
 
-### Task 0.4 — Common config module
+### ✅ Task 0.4 — Common config module
 
 **Start**: Repo ready.
 **Steps**:

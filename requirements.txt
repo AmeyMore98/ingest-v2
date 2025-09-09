@@ -7,3 +7,4 @@ aiokafka
 redis
 httpx
 python-json-logger
+pydantic-settings

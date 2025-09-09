@@ -19,11 +19,11 @@ test:
 fmt:
 	@echo "Formatting code..."
 	.venv/bin/black .
-	.venv/bin/ruff --fix .
+	.venv/bin/ruff check --fix .
 
 lint:
 	@echo "Linting code..."
-	.venv/bin/ruff .
+	.venv/bin/ruff check .
 
 mypy:
 	@echo "Running mypy..."
