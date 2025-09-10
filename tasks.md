@@ -127,7 +127,7 @@
 
 ---
 
-### ✅ Task 1.3 — Auth stub (optional header)
+### ✅ Task 1.3 — Auth stub (optional header) - COMPLETED
 
 **Start**: 1.2 done.
 **Steps**:
@@ -138,7 +138,7 @@
 
 ---
 
-### ✅ Task 1.4 — Kafka producer factory
+### ✅ Task 1.4 — Kafka producer factory - COMPLETED
 
 **Start**: 1.2 done.
 **Steps**:
@@ -150,7 +150,7 @@
 
 ---
 
-### ✅ Task 1.5 — Ingest endpoint produces to `context.raw`
+### ✅ Task 1.5 — Ingest endpoint produces to `context.raw` - COMPLETED
 
 **Start**: 1.4 done.
 **Steps**:
@@ -164,7 +164,7 @@
 
 ## Phase 2 — Bufferer Service (Stage A)
 
-### Task 2.1 — Bufferer scaffold & consumer
+### ✅ Task 2.1 — Bufferer scaffold & consumer - COMPLETED
 
 **Start**: Raw topic produces messages.
 **Steps**:
