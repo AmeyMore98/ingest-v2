@@ -150,7 +150,7 @@
 
 ---
 
-### Task 1.5 — Ingest endpoint produces to `context.raw`
+### ✅ Task 1.5 — Ingest endpoint produces to `context.raw`
 
 **Start**: 1.4 done.
 **Steps**:
