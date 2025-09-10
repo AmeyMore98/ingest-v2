@@ -103,7 +103,7 @@
 
 ## Phase 1 — API Service (Ingress)
 
-### Task 1.1 — FastAPI scaffold
+### ✅ Task 1.1 — FastAPI scaffold - COMPLETED
 
 **Start**: Bootstrap done.
 **Steps**:
@@ -115,7 +115,7 @@
 
 ---
 
-### Task 1.2 — Ingest router & schema
+### ✅ Task 1.2 — Ingest router & schema - COMPLETED
 
 **Start**: 1.1 done.
 **Steps**:

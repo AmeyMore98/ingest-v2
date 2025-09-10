@@ -14,7 +14,7 @@ logs:
 
 test:
 	@echo "Running tests..."
-	.venv/bin/pytest
+	PYTHONPATH=. .venv/bin/pytest
 
 fmt:
 	@echo "Formatting code..."
