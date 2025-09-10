@@ -7,6 +7,7 @@ from fastapi import FastAPI
 
 # Assuming configure_logging is callable
 from services.api.routers import ingest  # Added import
+from services.common.kafka import start_kafka_producer, stop_kafka_producer
 from services.common.logging import (
     configure_logging,
 )
@@ -24,10 +25,10 @@ async def lifespan(app: FastAPI):
     Handles startup and shutdown events.
     """  # D205
     logger.info("FastAPI application starting up...")
-    # Add any startup logic here (e.g., connect to databases, Kafka producers)
+    await start_kafka_producer()
     yield
     logger.info("FastAPI application shutting down...")
-    # Add any shutdown logic here (e.g., close database connections, Kafka producers)
+    await stop_kafka_producer()
 
 
 app = FastAPI(
