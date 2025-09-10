@@ -138,7 +138,7 @@
 
 ---
 
-### Task 1.4 — Kafka producer factory
+### ✅ Task 1.4 — Kafka producer factory
 
 **Start**: 1.2 done.
 **Steps**:
