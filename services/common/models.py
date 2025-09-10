@@ -1,9 +1,9 @@
+"""Pydantic models for data structures."""
+
 from datetime import datetime
 from typing import Dict, List, Optional
 
 from pydantic import BaseModel
-
-"""Pydantic models for data structures."""
 
 
 class ContextEvent(BaseModel):

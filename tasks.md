@@ -89,7 +89,7 @@
 
 ---
 
-### Task 0.7 — Common models & logging
+### ✅ Task 0.7 — Common models & logging - COMPLETED
 
 **Start**: 0.6 done.
 **Steps**:

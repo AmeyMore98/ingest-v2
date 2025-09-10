@@ -1,3 +1,5 @@
+"""Redis client and helper functions."""
+
 import json
 from typing import Any
 
@@ -5,8 +7,6 @@ import redis.asyncio as redis
 from redis.asyncio.client import Redis
 
 from services.common.config import settings
-
-"""Redis client and helper functions."""
 
 redis_client = redis.from_url(
     settings.REDIS_URL, encoding="utf-8", decode_responses=True

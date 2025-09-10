@@ -1,9 +1,9 @@
+"""Database client and session management."""
+
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.sql import text
 
 from services.common.config import settings
-
-"""Database client and session management."""
 
 engine = create_async_engine(
     settings.POSTGRES_DSN,

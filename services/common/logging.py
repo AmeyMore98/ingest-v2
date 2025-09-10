@@ -1,10 +1,10 @@
+"""Structured logging configuration and utilities."""
+
 import logging
 import sys
 from contextvars import ContextVar
 
 from pythonjsonlogger import jsonlogger
-
-"""Structured logging configuration and utilities."""
 
 # Context variable for storing request/trace ID
 request_id_var: ContextVar[str | None] = ContextVar("request_id", default=None)
