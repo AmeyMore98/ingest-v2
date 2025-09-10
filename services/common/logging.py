@@ -4,7 +4,7 @@ import logging
 import sys
 from contextvars import ContextVar
 
-from pythonjsonlogger import jsonlogger
+from pythonjsonlogger import json as jsonlogger
 
 # Context variable for storing request/trace ID
 request_id_var: ContextVar[str | None] = ContextVar("request_id", default=None)

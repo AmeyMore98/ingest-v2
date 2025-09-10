@@ -32,6 +32,9 @@ class Settings(BaseSettings):
     LLM_TIMEOUT_SECONDS: int = 150
     LLM_MAX_RETRIES: int = 3
 
+    # Auth
+    REQUIRE_AUTH: bool = False
+
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
 

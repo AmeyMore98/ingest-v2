@@ -6,3 +6,4 @@ mypy
 httpx
 pytest-cov
 alembic
+pytest-mock

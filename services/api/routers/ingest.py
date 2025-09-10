@@ -2,8 +2,9 @@
 
 import logging
 
-from fastapi import APIRouter, status
+from fastapi import APIRouter, Depends, status
 
+from services.api.deps.auth import verify_auth_token
 from services.common.models import ContextEvent
 
 logger = logging.getLogger(__name__)
@@ -11,7 +12,11 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
-@router.post("/ingest", status_code=status.HTTP_202_ACCEPTED)
+@router.post(
+    "/ingest",
+    status_code=status.HTTP_202_ACCEPTED,
+    dependencies=[Depends(verify_auth_token)],
+)
 async def ingest_context(event: ContextEvent):
     """
     Ingest a context event from a client.
