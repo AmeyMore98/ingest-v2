@@ -53,6 +53,7 @@ def test_ingest_auth_required_missing_token(mocker):
 def test_ingest_auth_required_valid_token(mocker):
     """Test ingest endpoint when auth is required and token is valid."""
     mocker.patch("services.common.config.settings.REQUIRE_AUTH", True)
+    mocker.patch("services.api.routers.ingest.write_raw", return_value=None)
     event_data = {
         "user_id": "test_user_4",
         "context": {"key": "value"},
@@ -67,6 +68,7 @@ def test_ingest_auth_required_valid_token(mocker):
 def test_ingest_auth_not_required(mocker):
     """Test ingest endpoint when auth is not required."""
     mocker.patch("services.common.config.settings.REQUIRE_AUTH", False)
+    mocker.patch("services.api.routers.ingest.write_raw", return_value=None)
     event_data = {
         "user_id": "test_user_5",
         "context": {"key": "value"},

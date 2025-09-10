@@ -1,24 +1,35 @@
 """Tests for the ingest router."""
 
+import pytest
 from fastapi.testclient import TestClient
 
-# Assuming the FastAPI app is in services/api/app.py
 from services.api.app import app
+from services.common.models import ContextEvent
 
-# Create a TestClient instance for the FastAPI app
 client = TestClient(app)
 
 
-def test_ingest_context_good_payload():
+@pytest.mark.asyncio
+async def test_ingest_context_good_payload(mocker):
     """Test POST /ingest with a valid ContextEvent payload."""  # D200
+    # Mock the kafka producer call
+    mock_write_raw = mocker.patch(
+        "services.api.routers.ingest.write_raw", return_value=None
+    )
+
     payload = {
         "user_id": "test_user_123",
         "context": {"key": "value", "another": 123},
         "ts": 1678886400000,  # Example timestamp in milliseconds
     }
     response = client.post("/ingest", json=payload)
+
     assert response.status_code == 202
     assert response.json() == {"message": "Event accepted", "user_id": "test_user_123"}
+
+    # Assert that our mock was called correctly
+    expected_event = ContextEvent(**payload)
+    mock_write_raw.assert_awaited_once_with(expected_event)
 
 
 def test_ingest_context_bad_payload_missing_user_id():
