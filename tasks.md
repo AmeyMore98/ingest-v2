@@ -127,7 +127,7 @@
 
 ---
 
-### Task 1.3 — Auth stub (optional header)
+### ✅ Task 1.3 — Auth stub (optional header)
 
 **Start**: 1.2 done.
 **Steps**:
