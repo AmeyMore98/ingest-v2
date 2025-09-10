@@ -77,7 +77,7 @@
 
 ---
 
-### Task 0.6 — Common DB & Redis clients
+### ✅ Task 0.6 — Common DB & Redis clients - COMPLETED
 
 **Start**: 0.5 done.
 **Steps**:
