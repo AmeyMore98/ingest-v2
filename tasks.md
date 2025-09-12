@@ -176,7 +176,7 @@
 
 ---
 
-### Task 2.2 — Per-user in-memory batcher
+### ✅ Task 2.2 — Per-user in-memory batcher - COMPLETED
 
 **Start**: 2.1 done.
 **Steps**:
