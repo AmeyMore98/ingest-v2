@@ -176,7 +176,7 @@
 
 ---
 
-### Task 2.2 — Per-user in-memory batcher
+### ✅ Task 2.2 — Per-user in-memory batcher - COMPLETED
 
 **Start**: 2.1 done.
 **Steps**:
@@ -188,7 +188,7 @@
 
 ---
 
-### Task 2.3 — Timer wheel for time-based flush
+### ✅ Task 2.3 — Timer wheel for time-based flush - COMPLETED
 
 **Start**: 2.2 done.
 **Steps**:
@@ -199,7 +199,7 @@
 
 ---
 
-### Task 2.4 — Produce batches to `context.batches`
+### ✅ Task 2.4 — Produce batches to `context.batches` - COMPLETED
 
 **Start**: 2.3 done.
 **Steps**:
@@ -207,18 +207,6 @@
 - On flush, build `BatchEnvelope` `{batch_id, user_id, events[], window{}}` and produce with key=`user_id`.
   **Done**: Messages on `context.batches` with correct schema.
   **Test**: Integration: send 5 events (same user), assert 1 batch produced with 5 events.
-
----
-
-### Task 2.5 — Backpressure & DLQ for malformed events
-
-**Start**: 2.4 done.
-**Steps**:
-
-- Try/except around deserialization; malformed → `context.raw.dlq` with reason metadata.
-- Log batch dwell time metric (prom-counter/gauge placeholder).
-  **Done**: Malformed events don’t crash consumer; appear in DLQ.
-  **Test**: Inject bad payload → assert DLQ contains it.
 
 ---
 

@@ -8,6 +8,24 @@ Use these rules when reading, editing, or generating Python in this repository. 
 2. **Performance** → design for throughput/latency early; be predictable.
 3. **Developer Experience** → readable names, consistent structure, few dependencies.
 
+## Fundamental Principles
+
+- **Complexity is the enemy**: Try to fix things at the cause, not the symptom
+- **Measure twice, cut once**: Think before coding, design before implementing
+- **Deep modules**: Design for modules that offer a lot of functionality through a simple interface
+- **Working code isn't enough**: Code should be designed for ease of reading, not ease of writing
+- **Information hiding**: Hide implementation details behind clean interfaces
+- **Design it twice**: Consider multiple approaches before implementing
+- **Descriptive names**: Names should reflect conceptual meaning, not implementation
+- **No side effects**: Functions should not have hidden behaviors
+- **Program into your language**: Use Python idioms, don't fight the language
+- **Defensive programming**: Validate inputs, handle edge cases gracefully
+- **Loose coupling, high cohesion**: Minimize dependencies between modules
+- **Design for change**: Make code easy to modify and extend
+- **Iterative refinement**: Improve code through multiple passes
+- **Favor clear code over clever code**: Optimize for readability
+- **Design for testability**: Make code easy to test in isolation
+
 ---
 
 ## Safety
