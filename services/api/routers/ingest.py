@@ -25,7 +25,6 @@ async def ingest_context(event: ContextEvent, response: Response):
 
     Validates the input, produces it to Kafka, and returns 202 Accepted.
     """  # D205
-    logger.info(f"Received context event for user_id: {event.user_id}")
     logger.info("Received context event", extra={"user_id": event.user_id})
 
     await write_raw(event)

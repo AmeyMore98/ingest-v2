@@ -35,6 +35,15 @@ async def _handle_message(record: ConsumerRecord):
             )
         event = ContextEvent(**data, offset=record.offset)
         await batcher.append(event)
+
+        # After appending, check if we should flush based on count
+        if batcher.should_flush(event.user_id):
+            logger.info(
+                "Count-based flush triggered for user %s",
+                event.user_id,
+            )
+            await batcher.flush(event.user_id)
+
     except (ValidationError, json.JSONDecodeError, UnicodeDecodeError) as e:
         logger.error("Malformed message received, skipping: %s", e, exc_info=True)
         # In a later task, this will go to a DLQ.

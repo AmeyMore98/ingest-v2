@@ -2,6 +2,7 @@
 
 import asyncio
 import time
+from unittest.mock import AsyncMock, patch
 
 import pytest
 import pytest_asyncio
@@ -18,14 +19,27 @@ pytestmark = pytest.mark.asyncio
 
 
 @pytest_asyncio.fixture(autouse=True)
-async def clear_batcher_state():
-    """Clear the singleton batcher state before each test."""
+def clear_batcher_state():
+    """Clear the singleton batcher state before and after each test."""
     # This is important because the batcher is a module-level singleton.
+    # We access the internal instance to clear its state.
+    batcher._instance._buffers.clear()
+    batcher._instance._first_ts.clear()
+    batcher._instance._max_offset.clear()
     yield
-    # Teardown: flush all users to ensure clean state for the next test
-    user_ids = batcher.get_all_user_ids()
-    for user_id in user_ids:
-        batcher.flush(user_id)
+    batcher._instance._buffers.clear()
+    batcher._instance._first_ts.clear()
+    batcher._instance._max_offset.clear()
+
+
+@pytest.fixture
+def mock_kafka_producer():
+    """Mock the Kafka producer to prevent network calls."""
+    with patch("services.bufferer.batcher.get_kafka_producer") as mock_get_producer:
+        mock_producer = AsyncMock()
+        mock_producer.send_and_wait = AsyncMock()
+        mock_get_producer.return_value = mock_producer
+        yield mock_producer
 
 
 def create_event(offset: int, user_id: str = USER_ID) -> ContextEvent:
@@ -71,15 +85,24 @@ async def test_should_flush_by_time(monkeypatch: MonkeyPatch):
     assert batcher.should_flush(USER_ID) is True
 
 
-async def test_flush_clears_buffer():
-    """Verify that flushing a buffer clears it."""
+async def test_flush_clears_buffer(mock_kafka_producer: AsyncMock):
+    """Verify that flushing a buffer clears it and sends to Kafka."""
     await batcher.append(create_event(offset=0))
     assert batcher.get_buffer_size(USER_ID) == 1
 
-    flushed_events = batcher.flush(USER_ID)
-    assert len(flushed_events) == 1
+    await batcher.flush(USER_ID)
+
+    # Assert that the buffer is now empty
     assert batcher.get_buffer_size(USER_ID) == 0
     assert not batcher.should_flush(USER_ID)
+
+    # Assert that the producer was called
+    mock_kafka_producer.send_and_wait.assert_called_once()
+    call_args = mock_kafka_producer.send_and_wait.call_args
+    assert call_args.kwargs["topic"] == settings.KAFKA_CONTEXT_BATCHES_TOPIC
+    assert call_args.kwargs["key"] == USER_ID.encode("utf-8")
+    assert call_args.kwargs["value"]["user_id"] == USER_ID
+    assert len(call_args.kwargs["value"]["events"]) == 1
 
 
 async def test_multi_user_buffers_are_isolated(monkeypatch: MonkeyPatch):
