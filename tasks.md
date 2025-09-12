@@ -188,7 +188,7 @@
 
 ---
 
-### Task 2.3 — Timer wheel for time-based flush
+### ✅ Task 2.3 — Timer wheel for time-based flush - COMPLETED
 
 **Start**: 2.2 done.
 **Steps**:
